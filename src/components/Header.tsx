@@ -30,6 +30,7 @@ export function Footer({ onShowBeta }: { onShowBeta: () => void }) {
       </p>
       <p>
         <button className="link-button" onClick={onShowBeta}>About this beta</button>
+        {' · '}List your place: <a href={`mailto:${config.listingEmail}?subject=${encodeURIComponent('Sublease listing request')}`}>{config.listingEmail}</a>
         {config.contactEmail && <> · Questions? <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a></>}
         {config.surveyUrl && <> · <a href={config.surveyUrl} target="_blank" rel="noreferrer">Share feedback</a></>}
       </p>

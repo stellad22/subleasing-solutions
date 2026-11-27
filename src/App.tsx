@@ -6,6 +6,7 @@ import { Browse } from './components/Browse'
 import { ListingDetail } from './components/ListingDetail'
 import { Footer, Header } from './components/Header'
 import { BetaNotice, hasSeenBetaNotice } from './components/BetaNotice'
+import { track, trackPageview } from './lib/analytics'
 
 export type Search = { moveIn: string; moveOut: string; maxPrice: string }
 
@@ -33,7 +34,13 @@ export default function App() {
     document.title = listing ? `${listing.title} · Subleasing Solutions` : 'Subleasing Solutions · Find a place in SLO'
   }, [listing])
 
-  const openBeta = () => setShowBeta(true)
+  useEffect(() => {
+    trackPageview(route.name === 'listing' ? `listing/${route.id}` : 'browse')
+    if (listing) track('listing_viewed', { listing_id: listing.id, listing_title: listing.title, monthly_price: listing.monthlyPrice, neighborhood: listing.neighborhood })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [route.name === 'listing' ? route.id : 'browse'])
+
+  const openBeta = () => { setShowBeta(true); track('beta_notice_opened') }
 
   return (
     <>
@@ -48,7 +55,7 @@ export default function App() {
         </main>
       )}
       <Footer onShowBeta={openBeta} />
-      {showBeta && <BetaNotice onClose={() => setShowBeta(false)} />}
+      {showBeta && <BetaNotice onClose={() => { setShowBeta(false); track('beta_notice_dismissed') }} />}
     </>
   )
 }

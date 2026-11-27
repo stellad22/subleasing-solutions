@@ -5,6 +5,10 @@ import { listingHref } from '../lib/router'
 import type { Search } from '../App'
 import { Icon } from './Icon'
 import { ListingMap } from './ListingMap'
+import { track } from '../lib/analytics'
+import { config } from '../config'
+
+const listMailto = `mailto:${config.listingEmail}?subject=${encodeURIComponent('Sublease listing request')}&body=${encodeURIComponent('Hi! I would like to post my sublease.\n\nAddress/neighborhood:\nAvailable dates:\nMonthly rent:\nRoom type:\nPhotos (attach):\n')}`
 
 type Filters = Record<FilterKey, string[]>
 const emptyFilters = (): Filters => ({ roomType: [], amenities: [], verification: [], roommates: [], household: [] })
@@ -60,6 +64,7 @@ export function Browse({ search, setSearch }: { search: Search; setSearch: (s: S
 
   const toggle = (key: FilterKey, option: string) => {
     const cur = filters[key]
+    if (!cur.includes(option)) track('filter_applied', { filter: key, value: option })
     setFilters({ ...filters, [key]: cur.includes(option) ? cur.filter(x => x !== option) : [...cur, option] })
   }
   const anyFilters = Object.values(filters).some(v => v.length) || maxPrice > 0
@@ -70,10 +75,12 @@ export function Browse({ search, setSearch }: { search: Search; setSearch: (s: S
         <p className="eyebrow">Browse subleases</p>
         <h1>Find a room for exactly the months you need.</h1>
         <p>Every host is a verified Cal Poly student. Search by your dates, not by lease cycles.</p>
+        <p className="host-line">Have a place to sublease? Email <a href={listMailto} onClick={() => track('list_place_clicked', { location: 'hero' })}>{config.listingEmail}</a> to get it posted.</p>
         <form
           className="searchbar"
           onSubmit={e => {
             e.preventDefault()
+            track('search_submitted', { has_dates: hasDates, max_price: maxPrice || null, results: results.length })
             resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
           }}
         >
@@ -134,7 +141,7 @@ export function Browse({ search, setSearch }: { search: Search; setSearch: (s: S
               {results.length} sublease{results.length === 1 ? '' : 's'}
               {hasDates ? ` available ${fmt(search.moveIn)} – ${fmt(search.moveOut)}` : ' available'}
             </strong>
-            <select value={sort} onChange={e => setSort(e.target.value as Sort)} aria-label="Sort listings">
+            <select value={sort} onChange={e => { setSort(e.target.value as Sort); track('sort_changed', { sort: e.target.value }) }} aria-label="Sort listings">
               <option value="best">Best match</option>
               <option value="price-asc">Price: low to high</option>
               <option value="price-desc">Price: high to low</option>
@@ -174,6 +181,13 @@ export function Browse({ search, setSearch }: { search: Search; setSearch: (s: S
               ))}
             </div>
           )}
+          <div className="host-cta card">
+            <div>
+              <h3>Want to sublease your place?</h3>
+              <p>Email us your dates, rent, and a few photos and we'll post your listing for free after verifying you're a Cal Poly student.</p>
+            </div>
+            <a className="primary" href={listMailto} onClick={() => track('list_place_clicked', { location: 'results' })}>Email {config.listingEmail}</a>
+          </div>
         </div>
         <ListingMap listings={results.map(r => r.l)} highlightId={hovered} onHover={onHover} />
       </section>

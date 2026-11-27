@@ -6,6 +6,7 @@ import { browseHref } from '../lib/router'
 import type { Search } from '../App'
 import { Icon } from './Icon'
 import { RequestModal } from './RequestModal'
+import { track } from '../lib/analytics'
 
 function Timeline({ l, moveIn, moveOut }: { l: Listing; moveIn: string; moveOut: string }) {
   const match = matchDates(l.availableFrom, l.availableTo, moveIn, moveOut)
@@ -48,6 +49,10 @@ export function ListingDetail({ listing: l, search, setSearch }: { listing: List
   const [requested, setRequested] = useState(() => requestedIds().includes(l.id))
   const validStay = Boolean(search.moveIn && search.moveOut && search.moveOut > search.moveIn)
   const months = validStay ? monthsBetween(search.moveIn, search.moveOut) : 0
+  const openRequest = () => {
+    setModalOpen(true)
+    track('request_clicked', { listing_id: l.id, listing_title: l.title, already_requested: requested, has_dates: validStay })
+  }
   const highlights = [...l.amenities, l.roomType, `${l.roommates} household`, ...l.household]
 
   return (
@@ -100,9 +105,9 @@ export function ListingDetail({ listing: l, search, setSearch }: { listing: List
               </dl>
             )}
             {requested ? (
-              <button className="success-button" onClick={() => setModalOpen(true)}><Icon name="check" /> Request sent</button>
+              <button className="success-button" onClick={openRequest}><Icon name="check" /> Request sent</button>
             ) : (
-              <button className="primary wide" onClick={() => setModalOpen(true)}>Request to sublease</button>
+              <button className="primary wide" onClick={openRequest}>Request to sublease</button>
             )}
             <small>Free to request. No payments happen on this site. We'll email you once we've verified you both.</small>
           </div>

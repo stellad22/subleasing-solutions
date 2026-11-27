@@ -4,6 +4,7 @@ import type { Listing } from '../data/listings'
 import { fmtRange } from '../lib/dates'
 import { isCalPolyEmail, isValidEmail, submitRequest } from '../lib/requests'
 import { Icon } from './Icon'
+import { track } from '../lib/analytics'
 
 type Props = {
   listing: Listing
@@ -50,13 +51,18 @@ export function RequestModal({ listing, moveIn: initialIn, moveOut: initialOut, 
   async function submit(e: React.FormEvent) {
     e.preventDefault()
     setTouched(true)
-    if (!canSubmit) return
+    if (!canSubmit) {
+      track('request_form_error', { listing_id: listing.id, email_error: Boolean(emailError), dates_error: Boolean(datesError), missing_consent: !consent })
+      return
+    }
     setStatus('sending')
     try {
       await submitRequest({ listingId: listing.id, listingTitle: listing.title, email, name, moveIn, moveOut, note, website })
       setStatus('sent')
+      track('request_submitted', { listing_id: listing.id, listing_title: listing.title, has_dates: Boolean(moveIn && moveOut), has_note: Boolean(note.trim()), calpoly_email: isCalPolyEmail(email) })
       onSent()
     } catch {
+      track('request_failed', { listing_id: listing.id })
       setStatus('error')
     }
   }

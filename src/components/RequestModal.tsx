@@ -77,7 +77,7 @@ export function RequestModal({ listing, moveIn: initialIn, moveOut: initialOut, 
             <span className="confirm-icon"><Icon name="check" size={34} /></span>
             <h2 id="request-title">Request sent!</h2>
             <p>
-              We'll verify your Cal Poly status and check in with {listing.host.firstName}. Expect an email at <strong>{email.trim().toLowerCase()}</strong> within 1–2 days introducing you both.
+              We'll verify your Cal Poly status and check in with {listing.host.firstName || 'the host'}. Expect an email at <strong>{email.trim().toLowerCase()}</strong> within 1–2 days introducing you both.
             </p>
             {config.surveyUrl && (
               <div className="survey-callout">

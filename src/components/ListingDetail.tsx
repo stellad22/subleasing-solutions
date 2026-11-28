@@ -113,12 +113,13 @@ export function ListingDetail({ listing: l, search, setSearch }: { listing: List
           </div>
           <div className="host card">
             <div className="person">
-              <span className="avatar large">{l.host.firstName[0]}{l.host.lastInitial}</span>
+              <span className="avatar large">{l.host.firstName ? `${l.host.firstName[0]}${l.host.lastInitial}` : <Icon name="home" size={22} />}</span>
               <div>
-                <h3>{l.host.firstName} {l.host.lastInitial}.</h3>
+                <h3>{l.host.firstName ? `${l.host.firstName} ${l.host.lastInitial}.` : 'Your host'}</h3>
                 <p>{l.host.role}</p>
               </div>
             </div>
+            {l.verification.length === 0 && <p className="muted-line">Our team verifies the host against the Cal Poly directory before connecting you.</p>}
             <ul>{l.verification.map(x => <li key={x}><Icon name="check" size={17} />{x}</li>)}</ul>
           </div>
         </aside>

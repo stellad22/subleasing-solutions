@@ -63,7 +63,7 @@ export function ListingMap({ listings, highlightId, onHover }: Props) {
   return (
     <div className="map">
       <div ref={el} className="map-canvas" aria-label="Map of available subleases near campus" />
-      <div className="map-note"><Icon name="info" size={15} /> Pins are approximate. Exact addresses are shared once we connect you.</div>
+      <div className="map-note"><Icon name="info" size={15} /> Click a price to see the listing. Exact addresses are shared once we connect you.</div>
     </div>
   )
 }

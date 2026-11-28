@@ -55,11 +55,11 @@ export const listings: Listing[] = [
   {
     id: 'grove-st-single-rooms',
     title: '3 single rooms in 2-story house',
-    neighborhood: 'Grove St',
+    neighborhood: 'Banana Hill · Grove St',
     distanceToCampus: '25-min walk · 10-min bike to campus',
-    // Approximate (block-level), not the exact address
-    lat: 35.2887,
-    lng: -120.6562,
+    // Exact building location (619 Grove St, via OpenStreetMap)
+    lat: 35.2905454,
+    lng: -120.6564519,
     availableFrom: '2027-01-01',
     availableTo: '2027-05-31',
     monthlyPrice: 1600,

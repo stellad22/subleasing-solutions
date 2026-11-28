@@ -16,9 +16,10 @@ export function ListingMap({ listings, highlightId, onHover }: Props) {
   useEffect(() => {
     if (!el.current || map.current) return
     map.current = L.map(el.current, { scrollWheelZoom: false, zoomControl: true }).setView([CAMPUS.lat, CAMPUS.lng], 13)
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    // Free OpenStreetMap tiles (no API key). Attribution is required by OSM's usage policy.
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(map.current)
     L.marker([CAMPUS.lat, CAMPUS.lng], {
       icon: L.divIcon({ className: '', html: '<span class="campus-pin">Cal Poly</span>', iconSize: [0, 0] }),

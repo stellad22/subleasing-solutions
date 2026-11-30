@@ -96,7 +96,7 @@ export const listings: Listing[] = [
     roommates: 'Gender inclusive',
     amenities: ['Furnished', 'Parking', 'Washer/dryer'],
     household: ['Quiet home', 'Students preferred'],
-    verification: [],
+    verification: ['Cal Poly student verified'],
     photos: [
       '/listings/foothill-exterior.jpg',
       '/listings/foothill-kitchen.jpg',
@@ -108,7 +108,7 @@ export const listings: Listing[] = [
     ],
     description:
       'Taking over a lease for Spring 2027 in an upstairs 2-bed, 1-bath apartment on Foothill, across the street from SLO DoCo, Panda Express and CalFresh. Move in any time between Dec 20 and Feb 1; the current lease runs through July 15, 2027.\n\nFully furnished: the bed, desk, clothes rack and 5-rack cabinet can stay, and the living room already has a couch, shoe rack and dining table. Rent is $1,250/month plus about $50–70 for WiFi, gas and electricity (the landlord covers the rest). Private parking spot right next to the unit, paid for by the current tenant.\n\nYou would share the apartment with a clean, respectful and flexible fourth-year (male) whom the current tenant vouches for. Quiet, safe neighborhood. There is a short application with the landlord, and the current tenant will help with it and can give an in-person tour.',
-    host: { firstName: '', lastInitial: '', role: 'Current tenant' },
+    host: { firstName: 'Hector', lastInitial: 'C', role: 'Current tenant · Cal Poly student' },
   },
 ]
 

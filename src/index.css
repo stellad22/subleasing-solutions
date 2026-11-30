@@ -140,3 +140,30 @@ p.error{font-size:13px}
 .host-cta p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
 .host-cta .primary{flex:none;white-space:nowrap;text-decoration:none}
 @media(max-width:600px){.host-cta{flex-direction:column;align-items:stretch;text-align:left}.host-cta .primary{white-space:normal;text-align:center}}
+
+/* clickable gallery + photo viewer */
+.gallery-wrap{position:relative}
+.gallery img{cursor:zoom-in;transition:filter .15s}
+.gallery img:hover{filter:brightness(.9)}
+.gallery img:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.gallery-all{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 14px;font:700 13px Manrope,sans-serif;color:var(--text);box-shadow:0 4px 14px #102a2026;cursor:pointer}
+.gallery-all:hover{background:#f6f5ee}
+.viewer-backdrop{position:fixed;inset:0;z-index:2000;background:#0b1712;display:flex;flex-direction:column;color:#fff}
+.viewer-top{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;font:600 14px Manrope,sans-serif}
+.viewer-close{border:0;background:#ffffff1f;color:#fff;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.viewer-close:hover{background:#ffffff33}
+.viewer-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 20px}
+.viewer-stage img{max-width:min(1200px,calc(100% - 140px));max-height:100%;object-fit:contain;border-radius:8px;user-select:none}
+.viewer-arrow{flex:none;border:0;background:#ffffffe6;color:var(--text);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px #0005}
+.viewer-arrow.right svg{transform:rotate(180deg)}
+.viewer-arrow:hover{background:#fff}
+.viewer-thumbs{display:flex;gap:8px;justify-content:safe center;padding:16px;overflow-x:auto}
+.viewer-thumbs button{flex:none;width:72px;height:52px;padding:0;border:2px solid transparent;border-radius:7px;overflow:hidden;background:none;opacity:.55;cursor:pointer}
+.viewer-thumbs button.active{border-color:var(--gold);opacity:1}
+.viewer-thumbs img{width:100%;height:100%;object-fit:cover}
+@media(max-width:600px){
+  .viewer-stage{padding:0 6px;gap:6px}
+  .viewer-stage img{max-width:calc(100% - 80px)}
+  .viewer-arrow{width:36px;height:36px}
+  .gallery-all{right:10px;bottom:10px;padding:7px 11px;font-size:12px}
+}

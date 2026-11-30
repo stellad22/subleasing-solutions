@@ -6,6 +6,7 @@ import { browseHref } from '../lib/router'
 import type { Search } from '../App'
 import { Icon } from './Icon'
 import { RequestModal } from './RequestModal'
+import { PhotoViewer } from './PhotoViewer'
 import { track } from '../lib/analytics'
 
 function Timeline({ l, moveIn, moveOut }: { l: Listing; moveIn: string; moveOut: string }) {
@@ -36,10 +37,33 @@ function Timeline({ l, moveIn, moveOut }: { l: Listing; moveIn: string; moveOut:
 }
 
 function Gallery({ photos, title }: { photos: string[]; title: string }) {
+  const [viewerAt, setViewerAt] = useState<number | null>(null)
   const shown = photos.slice(0, 4)
+  const open = (i: number) => {
+    setViewerAt(i)
+    track('photos_opened', { photo_index: i, total_photos: photos.length })
+  }
   return (
-    <div className={`gallery count-${shown.length}`}>
-      {shown.map((p, i) => <img key={p + i} src={p} alt={`${title} — photo ${i + 1}`} />)}
+    <div className="gallery-wrap">
+      <div className={`gallery count-${shown.length}`}>
+        {shown.map((p, i) => (
+          <img
+            key={p + i}
+            src={p}
+            alt={`${title} — photo ${i + 1}`}
+            role="button"
+            tabIndex={0}
+            onClick={() => open(i)}
+            onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), open(i))}
+          />
+        ))}
+      </div>
+      {photos.length > 0 && (
+        <button className="gallery-all" onClick={() => open(0)}>
+          <Icon name="search" size={15} /> {photos.length > shown.length ? `Show all ${photos.length} photos` : 'View photos'}
+        </button>
+      )}
+      {viewerAt !== null && <PhotoViewer photos={photos} title={title} startIndex={viewerAt} onClose={() => setViewerAt(null)} />}
     </div>
   )
 }

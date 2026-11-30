@@ -80,6 +80,36 @@ export const listings: Listing[] = [
       'Three single rooms available in a newer two-story house on Grove St. Bright rooms with wood-style floors, a modern kitchen with stainless appliances, and in-unit washer/dryer. $1,600 per person per month with utilities included.\n\nAvailable January 1 through May 31, 2027, with an option to stay longer. Open to Cal Poly students of all genders. About a 25-minute walk or 10-minute bike ride to campus.',
     host: { firstName: 'Garrett', lastInitial: 'G', role: 'Business Administration student' },
   },
+  {
+    id: 'foothill-2br-spring',
+    title: 'Furnished room in 2BR/1BA apartment',
+    neighborhood: 'Foothill',
+    distanceToCampus: '25-min walk · 8-min bike to campus',
+    // Approximate: Foothill Blvd across from SLO DoCo / Panda Express (no exact address given)
+    lat: 35.2931,
+    lng: -120.6718,
+    availableFrom: '2026-12-20',
+    availableTo: '2027-07-15',
+    monthlyPrice: 1250,
+    priceNote: 'plus ~$50–70 utilities',
+    roomType: 'Private room',
+    roommates: 'Gender inclusive',
+    amenities: ['Furnished', 'Parking', 'Washer/dryer'],
+    household: ['Quiet home', 'Students preferred'],
+    verification: [],
+    photos: [
+      '/listings/foothill-exterior.jpg',
+      '/listings/foothill-kitchen.jpg',
+      '/listings/foothill-bedroom.jpg',
+      '/listings/foothill-bathroom.jpg',
+      '/listings/foothill-bedroom-2.jpg',
+      '/listings/foothill-laundry.jpg',
+      '/listings/foothill-storage.jpg',
+    ],
+    description:
+      'Taking over a lease for Spring 2027 in an upstairs 2-bed, 1-bath apartment on Foothill, across the street from SLO DoCo, Panda Express and CalFresh. Move in any time between Dec 20 and Feb 1; the current lease runs through July 15, 2027.\n\nFully furnished: the bed, desk, clothes rack and 5-rack cabinet can stay, and the living room already has a couch, shoe rack and dining table. Rent is $1,250/month plus about $50–70 for WiFi, gas and electricity (the landlord covers the rest). Private parking spot right next to the unit, paid for by the current tenant.\n\nYou would share the apartment with a clean, respectful and flexible fourth-year (male) whom the current tenant vouches for. Quiet, safe neighborhood. There is a short application with the landlord, and the current tenant will help with it and can give an in-person tour.',
+    host: { firstName: '', lastInitial: '', role: 'Current tenant' },
+  },
 ]
 
 export const visibleListings = listings.filter(l => !l.hidden)

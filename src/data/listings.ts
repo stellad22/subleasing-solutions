@@ -71,8 +71,10 @@ export const listings: Listing[] = [
     verification: ['Cal Poly student verified'],
     photos: [
       '/listings/grove-exterior.jpg',
-      '/listings/grove-bedroom.jpg',
+      '/listings/grove-living.jpg',
       '/listings/grove-kitchen.jpg',
+      '/listings/grove-bedroom.jpg',
+      '/listings/grove-bedroom-2.jpg',
       '/listings/grove-bathroom.jpg',
       '/listings/grove-laundry.jpg',
     ],

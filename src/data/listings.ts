@@ -112,28 +112,6 @@ export const listings: Listing[] = [
       'Taking over a lease for Spring 2027 in an upstairs 2-bed, 1-bath apartment on Foothill, across the street from SLO DoCo, Panda Express and CalFresh. Move in any time between Dec 20 and Feb 1; the current lease runs through July 15, 2027.\n\nFully furnished: the bed, desk, clothes rack and 5-rack cabinet can stay, and the living room already has a couch, shoe rack and dining table. Rent is $1,250/month plus about $50–70 for WiFi, gas and electricity (the landlord covers the rest). Private parking spot right next to the unit, paid for by the current tenant.\n\nYou would share the apartment with a clean, respectful and flexible fourth-year (male) whom the current tenant vouches for. Quiet, safe neighborhood. There is a short application with the landlord, and the current tenant will help with it and can give an in-person tour.',
     host: { firstName: 'Hector', lastInitial: 'C', role: 'Current tenant · Cal Poly student' },
   },
-  {
-    id: 'slack-st-furnished-single',
-    title: 'Furnished single bedroom by campus',
-    neighborhood: 'Slack St · behind the Poly track',
-    distanceToCampus: '1-min walk to campus',
-    // From the host's map pin (1503 Slack St)
-    lat: 35.29598,
-    lng: -120.6567,
-    availableFrom: '2027-01-01',
-    availableTo: '2027-07-31',
-    monthlyPrice: 1600,
-    priceNote: 'plus ~$60 utilities · $1,820 deposit',
-    roomType: 'Private room',
-    roommates: 'Gender inclusive',
-    amenities: ['Furnished', 'Parking', 'Washer/dryer'],
-    household: ['Social home', 'Students preferred'],
-    verification: [],
-    photos: ['/listings/slack-bedroom.jpg', '/listings/slack-bedroom-2.jpg'],
-    description:
-      'Fully furnished single bedroom right behind the Poly track, about a 1-minute walk to campus. The current tenant is going abroad and is subleasing from January 2027.\n\nMinimum stay is January through May (all five months), ideally through June or July. Rent is $1,600/month, charged by the full month, plus about $60/month for utilities depending on usage. Security deposit is $1,820, returned after the lease ends assuming no damage to the room.\n\nThe room comes with a bed, desk, dresser, lamps, nightstand, fan, heater and mini fridge. Washer and dryer included, plus a parking spot on Slack St or in the driveway. You would live with 5 roommates, all guys who play indoor and beach volleyball.',
-    host: { firstName: '', lastInitial: '', role: 'Current tenant' },
-  },
 ]
 
 export const visibleListings = listings.filter(l => !l.hidden)
